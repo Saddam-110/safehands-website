@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Hands Community Care</title>
+<meta name="description" content="Safe Hands Community Care - Humanity, Hope, Care. Community support and care, without discrimination of religion or nation.">
+<style>
+  :root {
+    --navy: #173f5f;
+    --navy-2: #1f5f7f;
+    --teal: #2a9d9a;
+    --green: #5aa84a;
+    --orange: #f4a340;
+    --white: #ffffff;
+    --ink: #1c2633;
+    --muted: #5b6878;
+    --bg: #f7fafb;
+    --soft: #eaf4f3;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--teal); }
+  img { max-width: 100%; }
+  header {
+    background: var(--white);
+    border-bottom: 1px solid #e3ecef;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+  .brand img { height: 56px; width: auto; display: block; }
+  nav a { color: var(--navy); margin-left: 24px; text-decoration: none; font-size: .95rem; font-weight: 600; }
+  nav a:hover { color: var(--teal); }
+
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 55%, var(--teal) 100%);
+    color: var(--white);
+    padding: 110px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -120px; top: -120px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,163,64,.35), rgba(244,163,64,0) 70%);
+  }
+  .eyebrow { color: var(--orange); font-weight: 800; letter-spacing: .12em; font-size: .85rem; }
+  .hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.12; max-width: 780px; margin-top: 12px; }
+  .hero p { margin-top: 20px; font-size: 1.12rem; color: #e1f0f5; max-width: 640px; }
+  .btn {
+    display: inline-block; margin-top: 32px; margin-right: 12px;
+    padding: 14px 28px; border-radius: 999px;
+    background: var(--orange); color: var(--navy);
+    text-decoration: none; font-weight: 700;
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+
+  section { padding: 76px 0; }
+  section h2 { font-size: 2rem; color: var(--navy); margin-bottom: 12px; }
+  section .lead { color: var(--muted); max-width: 680px; margin-bottom: 38px; font-size: 1.05rem; }
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 28px; box-shadow: 0 6px 24px rgba(23, 63, 95, .08);
+    border-top: 4px solid var(--teal);
+  }
+  .card:nth-child(2) { border-top-color: var(--green); }
+  .card:nth-child(3) { border-top-color: var(--orange); }
+  .card:nth-child(4) { border-top-color: var(--navy-2); }
+  .card h3 { color: var(--navy); margin-bottom: 8px; font-size: 1.15rem; }
+  .card p { color: var(--muted); font-size: .98rem; }
+  .icon { font-size: 1.8rem; margin-bottom: 10px; }
+
+  .about-split { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; align-items: center; }
+  .about-split .logo-box {
+    background: var(--white); border-radius: var(--radius); padding: 40px;
+    box-shadow: 0 6px 24px rgba(23, 63, 95, .08); text-align: center;
+  }
+  .about-split .logo-box img { width: 100%; max-width: 340px; }
+  .values { margin-top: 18px; list-style: none; }
+  .values li { padding: 8px 0 8px 28px; position: relative; color: var(--ink); }
+  .values li::before { content: "\2713"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+
+  .soft { background: var(--soft); }
+  .steps { counter-reset: step; }
+  .steps .card::before {
+    counter-increment: step; content: counter(step);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--teal); color: var(--white); font-weight: 800; margin-bottom: 12px;
+  }
+
+  .cta { background: var(--navy); color: var(--white); text-align: center; border-radius: var(--radius); padding: 60px 28px; }
+  .cta h2 { color: var(--white); }
+  .cta p { color: #d6ecf2; margin: 12px auto 0; max-width: 580px; }
+  .cta .btn { margin-top: 28px; }
+
+  footer { background: var(--navy); color: #bcd3dd; padding: 40px 0; font-size: .92rem; }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  footer .urdu { font-size: 1.05rem; color: #e6f2f6; direction: rtl; }
+
+  @media (max-width: 760px) {
+    .about-split { grid-template-columns: 1fr; }
+    nav a { margin-left: 14px; font-size: .88rem; }
+    .nav { height: auto; padding: 14px 0; flex-direction: column; gap: 12px; }
+    .hero { padding: 70px 0; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="logo.jpeg" alt="Safe Hands Community Care logo"></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Our Work</a>
+      <a href="#how">How to Help</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">HUMANITY &middot; HOPE &middot; CARE</div>
+      <h1>Caring for our community, one safe hand at a time.</h1>
+      <p>Safe Hands Community Care stands with people who need support. We serve everyone with dignity, without discrimination of religion or nation.</p>
+      <a class="btn" href="#how">Get Involved</a>
+      <a class="btn outline" href="#work">Our Work</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about-split">
+      <div>
+        <h2>About Us</h2>
+        <p class="lead" style="margin-bottom:18px">Safe Hands Community Care is built on a simple idea: every person deserves to be safe, respected and supported. We work alongside families and neighbours to meet real needs, and we treat every person we serve with the same care.</p>
+        <ul class="values">
+          <li><strong>Humanity:</strong> we serve people first, whoever they are.</li>
+          <li><strong>Hope:</strong> we help people see a better path forward.</li>
+          <li><strong>Care:</strong> we listen, act, and follow through.</li>
+          <li><strong>Dignity:</strong> no one is served with judgement or discrimination.</li>
+        </ul>
+      </div>
+      <div class="logo-box">
+        <img src="logo.jpeg" alt="Safe Hands Community Care logo">
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="soft">
+    <div class="wrap">
+      <h2>Our Work</h2>
+      <p class="lead">We focus on the things that help communities most: essentials, support and opportunity.</p>
+      <div class="grid">
+        <div class="card"><div class="icon">&#127838;</div><h3>Essential Support</h3><p>Helping families meet basic needs such as food, clothing and emergency relief.</p></div>
+        <div class="card"><div class="icon">&#128218;</div><h3>Learning &amp; Opportunity</h3><p>Supporting education and skills so people can build a more stable future.</p></div>
+        <div class="card"><div class="icon">&#129309;</div><h3>Community Care</h3><p>Standing with neighbours during difficult times through outreach and volunteer action.</p></div>
+        <div class="card"><div class="icon">&#127969;</div><h3>Safe Spaces</h3><p>Creating places where people feel welcome, heard and protected.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How You Can Help</h2>
+      <p class="lead">Every hand makes a difference. Here is how you can stand with us.</p>
+      <div class="grid steps">
+        <div class="card"><h3>Volunteer</h3><p>Give your time, skills or local knowledge to our programs.</p></div>
+        <div class="card"><h3>Donate</h3><p>Support our essential relief and community programs with a contribution.</p></div>
+        <div class="card"><h3>Partner</h3><p>Businesses and organisations can join us to extend our reach.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Join Us</h2>
+        <p>Reach out to volunteer, donate, or talk about a partnership. We would love to hear from you.</p>
+        <a class="btn" href="mailto:info@example.org">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>&copy; <span id="yr"></span> Safe Hands Community Care. All rights reserved.</span>
+    <span class="urdu">خدمت انسانیت بغیر تفریق مذہب و ملت</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
